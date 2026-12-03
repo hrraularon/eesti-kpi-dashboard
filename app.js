@@ -1,3 +1,23 @@
+async function testApi() {
+
+  try {
+
+    const response = await fetch(
+      "https://statistika.eestipank.ee/spring/getReportJson?id=4561&date1=2010-01-01&date2=2025-12-31&lng=et"
+    );
+
+    const data = await response.json();
+
+    console.log("Eesti Pank:", data);
+
+  } catch (err) {
+
+    console.error(err);
+
+  }
+}
+
+testApi();
 document.getElementById("updated").innerText =
   "Viimane uuendus: " +
   new Date().toLocaleDateString("et-EE");
