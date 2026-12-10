@@ -39,22 +39,13 @@ async function loadProductivity() {
 
     const data = await response.json();
 
-    document.getElementById("api-status").innerHTML =
-      "<pre>" +
-      JSON.stringify(data, null, 2).substring(0, 500) +
-      "</pre>";
-
-    if (data.value) {
-
-      document.getElementById("productivity").innerText =
-        JSON.stringify(data.value);
-
-    }
+    document.getElementById("api-status").innerText =
+      JSON.stringify(data.value);
 
   } catch (err) {
 
     document.getElementById("api-status").innerText =
-      "Viga: " + err.message;
+      "VIGA: " + err.message;
 
   }
 
