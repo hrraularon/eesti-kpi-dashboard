@@ -2,12 +2,12 @@ document.getElementById("updated").innerText =
   "Viimane uuendus: " +
   new Date().toLocaleDateString("et-EE");
 
-async function loadProductivity() {
+async function testGDP() {
 
   try {
 
     const response = await fetch(
-      "https://andmed.stat.ee/api/v1/et/stat/EE01",
+      "https://andmed.stat.ee/api/v1/et/stat/RAA0012",
       {
         method: "POST",
         headers: {
@@ -16,17 +16,24 @@ async function loadProductivity() {
         body: JSON.stringify({
           query: [
             {
-              code: "Näitaja",
+              code: "Kvartal",
               selection: {
                 filter: "item",
-                values: ["EE35_GE_LPROD"]
+                values: ["I","II","III","IV"]
               }
             },
             {
-              code: "Vaatlusperiood",
+              code: "Sesoonne korrigeerimine",
               selection: {
-                filter: "all",
-                values: ["*"]
+                filter: "item",
+                values: ["2"]
+              }
+            },
+            {
+              code: "Näitaja",
+              selection: {
+                filter: "item",
+                values: ["5"]
               }
             }
           ],
@@ -39,67 +46,18 @@ async function loadProductivity() {
 
     const data = await response.json();
 
-    // eemaldame nullid
-    const values = data.value.filter(v => v !== null);
-
-    // võtame viimase olemasoleva väärtuse
-    const latest = values[values.length - 1];
-
-    document.getElementById("productivity").innerText =
-      latest.toFixed(1) + "%";
-
-    // peidame API testkasti
-    const apiStatus = document.getElementById("api-status");
-
-    if (apiStatus) {
-      apiStatus.style.display = "none";
-    }
-
-    // ajutised trendiandmed kuni loeme aastad dimension-ist välja
-    const years = [
-      2013,2014,2015,2016,2017,2018,
-      2019,2020,2021,2022,2023,2024
-    ];
-
-    Plotly.newPlot(
-      "chart1",
-      [
-        {
-          x: years,
-          y: values,
-          mode: "lines+markers",
-          name: "Tootlikkus"
-        }
-      ],
-      {
-        title: "Tööjõutootlikkus EL keskmisest",
-        shapes: [
-          {
-            type: "line",
-            x0: years[0],
-            x1: years[years.length - 1],
-            y0: 110,
-            y1: 110,
-            line: {
-              color: "red",
-              dash: "dash"
-            }
-          }
-        ]
-      }
-    );
+    document.getElementById("api-status").innerHTML =
+      "<pre>" +
+      JSON.stringify(data.value, null, 2) +
+      "</pre>";
 
   } catch (err) {
 
-    const apiStatus = document.getElementById("api-status");
-
-    if (apiStatus) {
-      apiStatus.innerText =
-        "Viga: " + err.message;
-    }
+    document.getElementById("api-status").innerText =
+      err.message;
 
   }
 
 }
 
-loadProductivity();
+testGDP();
