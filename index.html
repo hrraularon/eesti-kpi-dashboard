@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="et">
-
 <head>
   <meta charset="UTF-8">
-  <title> Majanduse töörühma tulemusindikaatorid </title>
+  <title>Eesti Konkurentsivõime Juhtlaud</title>
 
   <link rel="stylesheet" href="style.css">
 
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
-<div id="api-status" class="card"> API test... </div>
 <body>
 
 <header>
-  <h1>Majanduse töörühma tulemusindikaatorid</h1>
+  <h1>🇪🇪 Majanduse töörühma tulemusindikaatorid</h1>
   <p id="updated"></p>
 </header>
+
+<div id="api-status" class="card">
+  API test...
+</div>
 
 <section class="cards">
 
@@ -28,47 +30,18 @@
   <div class="card">
     <h3>Majanduskasv</h3>
     <div id="gdp" class="value">...</div>
-    <div>Eesmärk: > 5%</div>
+    <div>Eesmärk: &gt; 5%</div>
   </div>
 
   <div class="card">
     <h3>Eksport / SKP</h3>
     <div id="exports" class="value">...</div>
-    <div>Eesmärk: > 80%</div>
-  </div>
-
-  <div class="card">
-    <h3>Maksukoormus</h3>
-    <div id="tax" class="value">...</div>
-    <div>Eesmärk: < 35%</div>
-  </div>
-
-  <div class="card">
-    <h3>Võlakoormus</h3>
-    <div id="debt" class="value">...</div>
-    <div>Eesmärk: < 30%</div>
-  </div>
-
-  <div class="card">
-    <h3>Eelarvedefitsiit</h3>
-    <div id="deficit" class="value">...</div>
-    <div>Eesmärk: < 2.5%</div>
-  </div>
-
-  <div class="card">
-    <h3>Tööhõive määr</h3>
-    <div id="employment" class="value">...</div>
-    <div>Eesmärk: > 80%</div>
+    <div>Eesmärk: &gt; 80%</div>
   </div>
 
 </section>
 
-<h2>Trend viimase 10 aasta jooksul</h2>
-
-<div id="chart1"></div>
-<div id="chart2"></div>
-<div id="chart3"></div>
-
 <script src="app.js"></script>
+
 </body>
 </html>
