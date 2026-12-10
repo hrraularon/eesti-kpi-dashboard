@@ -33,10 +33,12 @@ async function testStatApi() {
 
   const data = await response.json();
 
+  console.log(data);
+
   document.getElementById("api-status").innerHTML =
-  "<pre>" +
-  JSON.stringify(data, null, 2) +
-  "</pre>";
+    "<pre>" +
+    JSON.stringify(Object.keys(data), null, 2) +
+    "</pre>";
 
 }
 
