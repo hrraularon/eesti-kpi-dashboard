@@ -8,7 +8,7 @@ async function loadProductivity() {
 
   try {
 
-    status.innerText = "Teen päringut Statistikaametisse...";
+    status.innerText = "Laen Statistikaameti andmeid...";
 
     const response = await fetch(
       "https://andmed.stat.ee/api/v1/et/stat/EE01",
@@ -27,11 +27,11 @@ async function loadProductivity() {
               }
             },
             {
-  code: "Vaatlusperiood",
-  selection: {
-    filter: "all",
-    values: ["*"]
-  }
+              code: "Vaatlusperiood",
+              selection: {
+                filter: "all",
+                values: ["*"]
+              }
             }
           ],
           response: {
@@ -41,8 +41,21 @@ async function loadProductivity() {
       }
     );
 
-    status.innerText =
-      "HTTP staatus: " + response.status;
+    const data = await response.json();
+
+    status.innerHTML =
+      "<pre>" +
+      JSON.stringify(data.value, null, 2) +
+      "</pre>";
+
+    if (data.value && data.value.length > 0) {
+
+      const latest = data.value[data.value.length - 1];
+
+      document.getElementById("productivity").innerText =
+        latest + "%";
+
+    }
 
   } catch (err) {
 
