@@ -1,24 +1,40 @@
-async function testApi() {
+async function testStatApi() {
 
-  const statusBox = document.getElementById("api-status");
+  const response = await fetch(
+    "https://andmed.stat.ee/api/v1/et/stat/EE01",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        query: [
+          {
+            code: "Näitaja",
+            selection: {
+              filter: "item",
+              values: ["EE35_GE_LPROD"]
+            }
+          },
+          {
+            code: "Vaatlusperiood",
+            selection: {
+              filter: "item",
+              values: ["2026"]
+            }
+          }
+        ],
+        response: {
+          format: "json-stat2"
+        }
+      })
+    }
+  );
 
-  statusBox.innerText = "Teen API päringut...";
+  const data = await response.json();
 
-  try {
-
-    const response = await fetch(
-      "https://statistika.eestipank.ee/spring/getReportJson?id=4561&date1=2010-01-01&date2=2025-12-31&lng=et"
-    );
-
-    statusBox.innerText =
-      "HTTP staatus: " + response.status;
-
-  } catch (err) {
-
-    statusBox.innerText =
-      "Viga: " + err.message;
-
-  }
+  document.getElementById("api-status").innerText =
+    JSON.stringify(data).substring(0,200);
 }
 
-testApi();
+testStatApi();
