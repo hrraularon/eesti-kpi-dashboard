@@ -31,12 +31,22 @@ async function testStatApi() {
     }
   );
 
-  const data = await response.json();
+const data = await response.json();
 
 document.getElementById("api-status").innerHTML =
-  "<pre>" +
-  JSON.stringify(data.value, null, 2) +
-  "</pre>";
+  `
+  <pre>
+VALUE:
+${JSON.stringify(data.value)}
+
+SIZE:
+${JSON.stringify(data.size)}
+
+DIMENSION:
+${JSON.stringify(data.dimension)}
+  </pre>
+  `;
+
 
 
 }
