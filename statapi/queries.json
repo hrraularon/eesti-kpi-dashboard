@@ -1,0 +1,26 @@
+{
+  "productivity": {
+    "url": "https://andmed.stat.ee/api/v1/et/stat/EE01",
+    "query": {
+      "query": [
+        {
+          "code": "Näitaja",
+          "selection": {
+            "filter": "item",
+            "values": ["EE35_GE_LPROD"]
+          }
+        },
+        {
+          "code": "Vaatlusperiood",
+          "selection": {
+            "filter": "all",
+            "values": ["*"]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    }
+  }
+}
