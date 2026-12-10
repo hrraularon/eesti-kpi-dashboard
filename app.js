@@ -1,4 +1,6 @@
-const response = await fetch(
+document.getElementById("api-status").innerText =
+  "VALUE = " + JSON.stringify(data.value);
+
   "https://andmed.stat.ee/api/v1/et/stat/EE01",
   {
     method: "POST",
