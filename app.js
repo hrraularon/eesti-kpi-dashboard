@@ -27,11 +27,11 @@ async function loadProductivity() {
               }
             },
             {
-              code: "Vaatlusperiood",
-              selection: {
-                filter: "item",
-                values: ["2026"]
-              }
+  code: "Vaatlusperiood",
+  selection: {
+    filter: "all",
+    values: ["*"]
+  }
             }
           ],
           response: {
