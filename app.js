@@ -4,11 +4,7 @@ document.getElementById("updated").innerText =
 
 async function loadProductivity() {
 
-  const status = document.getElementById("api-status");
-
   try {
-
-    status.innerText = "Laen Statistikaameti andmeid...";
 
     const response = await fetch(
       "https://andmed.stat.ee/api/v1/et/stat/EE01",
@@ -43,24 +39,64 @@ async function loadProductivity() {
 
     const data = await response.json();
 
-    status.innerHTML =
-      "<pre>" +
-      JSON.stringify(data.value, null, 2) +
-      "</pre>";
+    // eemaldame nullid
+    const values = data.value.filter(v => v !== null);
 
-    if (data.value && data.value.length > 0) {
+    // võtame viimase olemasoleva väärtuse
+    const latest = values[values.length - 1];
 
-      const latest = data.value[data.value.length - 1];
+    document.getElementById("productivity").innerText =
+      latest.toFixed(1) + "%";
 
-      document.getElementById("productivity").innerText =
-        latest + "%";
+    // peidame API testkasti
+    const apiStatus = document.getElementById("api-status");
 
+    if (apiStatus) {
+      apiStatus.style.display = "none";
     }
+
+    // ajutised trendiandmed kuni loeme aastad dimension-ist välja
+    const years = [
+      2013,2014,2015,2016,2017,2018,
+      2019,2020,2021,2022,2023,2024
+    ];
+
+    Plotly.newPlot(
+      "chart1",
+      [
+        {
+          x: years,
+          y: values,
+          mode: "lines+markers",
+          name: "Tootlikkus"
+        }
+      ],
+      {
+        title: "Tööjõutootlikkus EL keskmisest",
+        shapes: [
+          {
+            type: "line",
+            x0: years[0],
+            x1: years[years.length - 1],
+            y0: 110,
+            y1: 110,
+            line: {
+              color: "red",
+              dash: "dash"
+            }
+          }
+        ]
+      }
+    );
 
   } catch (err) {
 
-    status.innerText =
-      "VIGA: " + err.message;
+    const apiStatus = document.getElementById("api-status");
+
+    if (apiStatus) {
+      apiStatus.innerText =
+        "Viga: " + err.message;
+    }
 
   }
 
