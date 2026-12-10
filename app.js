@@ -4,7 +4,11 @@ document.getElementById("updated").innerText =
 
 async function loadProductivity() {
 
+  const status = document.getElementById("api-status");
+
   try {
+
+    status.innerText = "Teen päringut Statistikaametisse...";
 
     const response = await fetch(
       "https://andmed.stat.ee/api/v1/et/stat/EE01",
@@ -37,14 +41,12 @@ async function loadProductivity() {
       }
     );
 
-    const data = await response.json();
-
-    document.getElementById("api-status").innerText =
-      JSON.stringify(data.value);
+    status.innerText =
+      "HTTP staatus: " + response.status;
 
   } catch (err) {
 
-    document.getElementById("api-status").innerText =
+    status.innerText =
       "VIGA: " + err.message;
 
   }
