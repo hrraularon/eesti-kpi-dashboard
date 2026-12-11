@@ -1,7 +1,5 @@
 document.getElementById("api-status").innerText =
-  JSON.stringify(data.value)
-+
-  new Date().toLocaleDateTimeString("et-EE");
+  JSON.stringify(data.value);
 
 function latestValue(values) {
   const filtered = values.filter(v => v !== null);
