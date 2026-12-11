@@ -2,14 +2,17 @@ document.getElementById("updated").innerText =
   "Viimane uuendus: " +
   new Date().toLocaleDateString("et-EE");
 
-function latestValue(values) {
-  const filtered = values.filter(v => v !== null);
-  return filtered[filtered.length - 1];
+/* -----------------------------
+   ABI
+--------------------------------*/
+
+function latestNonNull(values) {
+  return values.filter(v => v !== null).slice(-1)[0];
 }
 
-/* ----------------------------
+/* -----------------------------
    TÖÖJÕUTOOTLIKKUS
------------------------------*/
+--------------------------------*/
 
 async function loadProductivity() {
 
@@ -48,67 +51,33 @@ async function loadProductivity() {
 
     const data = await response.json();
 
-const years =
-  Object.keys(
-    data.dimension.Vaatlusperiood.category.index
-  );
+    const years =
+      Object.keys(
+        data.dimension.Vaatlusperiood.category.index
+      );
 
-const values = data.value;
+    const values = data.value;
 
-// eemaldame perioodid mille väärtus on null
-const filteredYears = [];
-const filteredValues = [];
+    let latestYear = "";
+    let latestValue = null;
 
-for (let i = 0; i < values.length; i++) {
+    for (let i = values.length - 1; i >= 0; i--) {
 
-  if (values[i] !== null) {
+      if (values[i] !== null) {
 
-    filteredYears.push(years[i]);
-    filteredValues.push(values[i]);
+        latestValue = values[i];
+        latestYear = years[i];
+        break;
 
-  }
-
-}
-
-const latest =
-  filteredValues[filteredValues.length - 1];
-
-const latestYear =
-  filteredYears[filteredYears.length - 1];
-
-document.getElementById("productivity").innerText =
-  latest.toFixed(1) + "%";
-
-document.getElementById("productivity-period").innerText =
-  "Seisuga: " + latestYear;
-
-const last3Years =
-  filteredYears.slice(-3);
-
-const last3Values =
-  filteredValues.slice(-3);
-
-Plotly.newPlot(
-  "chart-productivity",
-  [
-    {
-      x: last3Years,
-      y: last3Values,
-      mode: "lines+markers",
-      line: {
-        color: "#0b2d52",
-        width: 4
       }
-    }
-  ],
-  {
-    title: "Tööjõutootlikkus EL keskmisest",
-    margin: {
-      t: 40
-    }
-  }
-);
 
+    }
+
+    document.getElementById("productivity").innerText =
+      latestValue.toFixed(1) + "%";
+
+    document.getElementById("productivity-period").innerText =
+      "Seisuga: " + latestYear;
 
   } catch (err) {
 
@@ -119,9 +88,9 @@ Plotly.newPlot(
 
 }
 
-/* ----------------------------
-   SKP KASV
------------------------------*/
+/* -----------------------------
+   MAJANDUSKASV
+--------------------------------*/
 
 async function loadGDP() {
 
@@ -172,10 +141,14 @@ async function loadGDP() {
 
     const data = await response.json();
 
-    const latest = latestValue(data.value);
+    const latest =
+      latestNonNull(data.value);
 
     document.getElementById("gdp").innerText =
       latest.toFixed(1) + "%";
+
+    document.getElementById("gdp-period").innerText =
+      "Viimane avaldatud kvartal";
 
   } catch (err) {
 
@@ -186,77 +159,13 @@ async function loadGDP() {
 
 }
 
-/* ----------------------------
+/* -----------------------------
    EKSPORT / SKP
------------------------------*/
+--------------------------------*/
 
 async function loadExports() {
 
   try {
 
     const response = await fetch(
-      "https://andmed.stat.ee/api/v1/et/stat/RAA0061",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          query: [
-            {
-              code: "Komponent",
-              selection: {
-                filter: "item",
-                values: ["7"]
-              }
-            },
-            {
-              code: "Kvartal",
-              selection: {
-                filter: "item",
-                values: [
-                  "I",
-                  "II",
-                  "III",
-                  "IV"
-                ]
-              }
-            },
-            {
-              code: "Näitaja",
-              selection: {
-                filter: "item",
-                values: ["7"]
-              }
-            }
-          ],
-          response: {
-            format: "json-stat2"
-          }
-        })
-      }
-    );
-
-    const data = await response.json();
-
-    const latest = latestValue(data.value);
-
-    document.getElementById("exports").innerText =
-      latest.toFixed(1) + "%";
-
-  } catch (err) {
-
-    document.getElementById("exports").innerText =
-      "Viga";
-
-  }
-
-}
-
-/* ----------------------------
-   KÄIVITA
------------------------------*/
-
-loadProductivity();
-loadGDP();
-loadExports();
+      "https
