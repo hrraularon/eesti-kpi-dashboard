@@ -171,6 +171,8 @@ async function loadGDP() {
     );
 
     const data = await response.json();
+document.getElementById("gdp-period").innerText =
+  JSON.stringify(data.dimension);
 
     const latest = latestValue(data.value);
 
