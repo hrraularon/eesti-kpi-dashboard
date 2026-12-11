@@ -1,20 +1,3 @@
-async function testEurostat() {
-
-  const response = await fetch(
-    "SIIN_SINU_EUROSTAT_URL"
-  );
-
-  const text = await response.text();
-
-  document.body.innerHTML =
-    "<pre>" +
-    text.substring(0,2000) +
-    "</pre>";
-
-}
-
-testEurostat();
-
 document.getElementById("updated").innerText =
   "Viimane uuendus: " +
   new Date().toLocaleDateString("et-EE");
