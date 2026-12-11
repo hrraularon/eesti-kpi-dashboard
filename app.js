@@ -47,6 +47,8 @@ async function loadProductivity() {
     );
 
     const data = await response.json();
+document.getElementById("productivity-period").innerText =
+  JSON.stringify(data.dimension);
 
     const latest = latestValue(data.value);
 
