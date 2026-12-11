@@ -2,7 +2,8 @@
 <html lang="et">
 <head>
   <meta charset="UTF-8">
-  <title>Eesti Konkurentsivõime Juhtlaud</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Majanduse töörühma tulemusindikaatorid</title>
 
   <link rel="stylesheet" href="style.css">
 
@@ -10,36 +11,75 @@
 </head>
 <body>
 
-<header>
-  <h1>🇪🇪 Majanduse töörühma tulemusindikaatorid</h1>
-  <p id="updated"></p>
+<header class="hero">
+
+  <div class="container">
+
+    <div class="hero-top">
+
+      <h1>Majanduse töörühma tulemusindikaatorid</h1>
+
+      <div id="updated" class="updated"></div>
+
+    </div>
+
+    <p class="intro">
+      Eesti konkurentsivõime ja majanduspoliitika olulisemad mõõdikud.
+    </p>
+
+  </div>
+
 </header>
 
-<div id="api-status" class="card">
-  API test...
-</div>
+<main class="container">
 
-<section class="cards">
+  <section class="cards">
 
-  <div class="card">
-    <h3>Tööjõutootlikkus EL keskmisest</h3>
-    <div id="productivity" class="value">...</div>
-    <div>Eesmärk: 110%</div>
-  </div>
+    <div class="card" onclick="scrollToChart('chart-productivity')">
+      <div class="kpi-title">Tööjõutootlikkus EL keskmisest</div>
+      <div id="productivity" class="value">...</div>
+      <div class="target">Eesmärk: 110%</div>
+      <div id="productivity-period" class="period">Andmed laaditakse...</div>
+    </div>
 
-  <div class="card">
-    <h3>Majanduskasv</h3>
-    <div id="gdp" class="value">...</div>
-    <div>Eesmärk: &gt; 5%</div>
-  </div>
+    <div class="card" onclick="scrollToChart('chart-gdp')">
+      <div class="kpi-title">Majanduskasv</div>
+      <div id="gdp" class="value">...</div>
+      <div class="target">Eesmärk: &gt; 5%</div>
+      <div id="gdp-period" class="period">Andmed laaditakse...</div>
+    </div>
 
-  <div class="card">
-    <h3>Eksport / SKP</h3>
-    <div id="exports" class="value">...</div>
-    <div>Eesmärk: &gt; 80%</div>
-  </div>
+    <div class="card" onclick="scrollToChart('chart-exports')">
+      <div class="kpi-title">Eksport / SKP</div>
+      <div id="exports" class="value">...</div>
+      <div class="target">Eesmärk: &gt; 80%</div>
+      <div id="exports-period" class="period">Andmed laaditakse...</div>
+    </div>
 
-</section>
+    <div class="card" onclick="scrollToChart('chart-public')">
+      <div class="kpi-title">Avaliku sektori osakaal hõives</div>
+      <div id="public-share" class="value">...</div>
+      <div class="target">Eesmärk: &lt; 20%</div>
+      <div id="public-period" class="period">Andmed laaditakse...</div>
+    </div>
+
+  </section>
+
+  <section class="charts">
+
+    <h2>Trend viimase 3 aasta jooksul</h2>
+
+    <div id="chart-productivity" class="chart"></div>
+
+    <div id="chart-gdp" class="chart"></div>
+
+    <div id="chart-exports" class="chart"></div>
+
+    <div id="chart-public" class="chart"></div>
+
+  </section>
+
+</main>
 
 <script src="app.js"></script>
 
