@@ -47,12 +47,6 @@ async function loadProductivity() {
     );
 
     const data = await response.json();
-document.getElementById("api-status").innerHTML =
-  "<pre>" +
-  JSON.stringify(data.dimension, null, 2) +
-  "</pre>";
-
-return;
 
     const latest = latestValue(data.value);
 
