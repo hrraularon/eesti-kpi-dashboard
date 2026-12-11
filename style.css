@@ -1,32 +1,125 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 40px;
-  background: #f5f7fa;
+:root{
+  --blue:#0b2d52;
+  --gold:#f0b323;
+  --light:#f5f7fb;
+  --text:#243447;
+  --border:#e5e7eb;
 }
 
-h1 {
-  color: #004b87;
+*{
+  box-sizing:border-box;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-  gap: 20px;
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--light);
+  color:var(--text);
 }
 
-.card {
-  background: white;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+.container{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 24px;
 }
 
-.value {
-  font-size: 36px;
-  font-weight: bold;
-  color: #004b87;
+.hero{
+  background:white;
+  border-bottom:4px solid var(--gold);
+  padding:32px 0;
 }
 
-#api-status{
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+h1{
+  margin:0;
+  color:var(--blue);
+  font-size:2rem;
+}
+
+.updated{
+  color:#666;
+  font-size:0.9rem;
+}
+
+.intro{
+  margin-top:12px;
+  color:#555;
+}
+
+.cards{
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 15px rgba(0,0,0,.12);
+}
+
+.kpi-title{
+  color:var(--blue);
+  font-weight:700;
+  min-height:42px;
+}
+
+.value{
+  font-size:2.4rem;
+  font-weight:700;
+  margin:12px 0;
+  color:var(--blue);
+}
+
+.target{
+  color:#666;
+  font-size:.9rem;
+}
+
+.period{
+  margin-top:10px;
+  color:#888;
+  font-size:.85rem;
+}
+
+.charts{
+  margin-top:40px;
+}
+
+.charts h2{
+  color:var(--blue);
   margin-bottom:20px;
+}
+
+.chart{
+  background:white;
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:24px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  min-height:420px;
+}
+
+@media(max-width:768px){
+
+  .value{
+    font-size:2rem;
+  }
+
 }
