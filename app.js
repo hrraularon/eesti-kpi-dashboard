@@ -1,26 +1,205 @@
-async function testEurostat() {
+document.getElementById("updated").innerText =
+  "Viimane uuendus: " +
+  new Date().toLocaleDateString("et-EE");
+
+function latestValue(values) {
+  const filtered = values.filter(v => v !== null);
+  return filtered[filtered.length - 1];
+}
+
+/* ----------------------------
+   TÖÖJÕUTOOTLIKKUS
+-----------------------------*/
+
+async function loadProductivity() {
 
   try {
 
     const response = await fetch(
-      "https://ec.europa.eu/eurostat/api/dissemination/sdmx/3.0/data/dataflow/ESTAT/gov_10dd_edpt1/1.0/*.*.*.*.*?c[freq]=A&c[unit]=PC_GDP&c[sector]=S13&c[na_item]=B9,GD&c[geo]=EE&c[TIME_PERIOD]=2025,2024,2023,2022,2021,2020,2019,2018,2017,2016&compress=false&format=json&lang=en"
+      "https://andmed.stat.ee/api/v1/et/stat/EE01",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          query: [
+            {
+              code: "Näitaja",
+              selection: {
+                filter: "item",
+                values: ["EE35_GE_LPROD"]
+              }
+            },
+            {
+              code: "Vaatlusperiood",
+              selection: {
+                filter: "all",
+                values: ["*"]
+              }
+            }
+          ],
+          response: {
+            format: "json-stat2"
+          }
+        })
+      }
     );
 
-    const text = await response.text();
+    const data = await response.json();
 
-    document.body.innerHTML =
-      "<h2>HTTP " + response.status + "</h2>" +
-      "<pre>" +
-      text.substring(0, 5000) +
-      "</pre>";
+    const latest = latestValue(data.value);
+
+    document.getElementById("productivity").innerText =
+      latest.toFixed(1) + "%";
 
   } catch (err) {
 
-    document.body.innerHTML =
-      "<pre>VIGA: " + err.message + "</pre>";
+    document.getElementById("productivity").innerText =
+      "Viga";
 
   }
 
 }
 
-testEurostat();
+/* ----------------------------
+   SKP KASV
+-----------------------------*/
+
+async function loadGDP() {
+
+  try {
+
+    const response = await fetch(
+      "https://andmed.stat.ee/api/v1/et/stat/RAA0012",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          query: [
+            {
+              code: "Kvartal",
+              selection: {
+                filter: "item",
+                values: [
+                  "I",
+                  "II",
+                  "III",
+                  "IV"
+                ]
+              }
+            },
+            {
+              code: "Sesoonne korrigeerimine",
+              selection: {
+                filter: "item",
+                values: ["2"]
+              }
+            },
+            {
+              code: "Näitaja",
+              selection: {
+                filter: "item",
+                values: ["5"]
+              }
+            }
+          ],
+          response: {
+            format: "json-stat2"
+          }
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    const latest = latestValue(data.value);
+
+    document.getElementById("gdp").innerText =
+      latest.toFixed(1) + "%";
+
+  } catch (err) {
+
+    document.getElementById("gdp").innerText =
+      "Viga";
+
+  }
+
+}
+
+/* ----------------------------
+   EKSPORT / SKP
+-----------------------------*/
+
+async function loadExports() {
+
+  try {
+
+    const response = await fetch(
+      "https://andmed.stat.ee/api/v1/et/stat/RAA0061",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          query: [
+            {
+              code: "Komponent",
+              selection: {
+                filter: "item",
+                values: ["7"]
+              }
+            },
+            {
+              code: "Kvartal",
+              selection: {
+                filter: "item",
+                values: [
+                  "I",
+                  "II",
+                  "III",
+                  "IV"
+                ]
+              }
+            },
+            {
+              code: "Näitaja",
+              selection: {
+                filter: "item",
+                values: ["7"]
+              }
+            }
+          ],
+          response: {
+            format: "json-stat2"
+          }
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    const latest = latestValue(data.value);
+
+    document.getElementById("exports").innerText =
+      latest.toFixed(1) + "%";
+
+  } catch (err) {
+
+    document.getElementById("exports").innerText =
+      "Viga";
+
+  }
+
+}
+
+/* ----------------------------
+   KÄIVITA
+-----------------------------*/
+
+loadProductivity();
+loadGDP();
+loadExports();
