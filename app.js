@@ -47,13 +47,68 @@ async function loadProductivity() {
     );
 
     const data = await response.json();
+
+const years =
+  Object.keys(
+    data.dimension.Vaatlusperiood.category.index
+  );
+
+const values = data.value;
+
+// eemaldame perioodid mille väärtus on null
+const filteredYears = [];
+const filteredValues = [];
+
+for (let i = 0; i < values.length; i++) {
+
+  if (values[i] !== null) {
+
+    filteredYears.push(years[i]);
+    filteredValues.push(values[i]);
+
+  }
+
+}
+
+const latest =
+  filteredValues[filteredValues.length - 1];
+
+const latestYear =
+  filteredYears[filteredYears.length - 1];
+
+document.getElementById("productivity").innerText =
+  latest.toFixed(1) + "%";
+
 document.getElementById("productivity-period").innerText =
-  JSON.stringify(data.dimension);
+  "Seisuga: " + latestYear;
 
-    const latest = latestValue(data.value);
+const last3Years =
+  filteredYears.slice(-3);
 
-    document.getElementById("productivity").innerText =
-      latest.toFixed(1) + "%";
+const last3Values =
+  filteredValues.slice(-3);
+
+Plotly.newPlot(
+  "chart-productivity",
+  [
+    {
+      x: last3Years,
+      y: last3Values,
+      mode: "lines+markers",
+      line: {
+        color: "#0b2d52",
+        width: 4
+      }
+    }
+  ],
+  {
+    title: "Tööjõutootlikkus EL keskmisest",
+    margin: {
+      t: 40
+    }
+  }
+);
+
 
   } catch (err) {
 
