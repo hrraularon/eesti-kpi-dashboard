@@ -8,16 +8,9 @@ async function testTax() {
 
     const data = await response.json();
 
-document.body.innerHTML =
-  "<pre>" +
-  JSON.stringify(data.dimension, null, 2) +
-  "</pre>";
-
-
     document.body.innerHTML =
-      "<h2>HTTP " + response.status + "</h2>" +
       "<pre>" +
-      text.substring(0, 5000) +
+      JSON.stringify(data.dimension, null, 2) +
       "</pre>";
 
   } catch (err) {
@@ -30,4 +23,3 @@ document.body.innerHTML =
 }
 
 testTax();
-
