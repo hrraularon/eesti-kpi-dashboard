@@ -3,8 +3,27 @@ document.getElementById("updated").innerText =
   new Date().toLocaleDateString("et-EE");
 
 function latestValue(values) {
-  const filtered = values.filter(v => v !== null);
-  return filtered[filtered.length - 1];
+  if (!Array.isArray(values)) {
+    return null;
+  }
+
+  for (let i = values.length - 1; i >= 0; i -= 1) {
+    if (typeof values[i] === "number" && Number.isFinite(values[i])) {
+      return values[i];
+    }
+  }
+
+  return null;
+}
+
+function setKpiValue(elementId, value) {
+  if (value === null) {
+    document.getElementById(elementId).innerText = "Andmed puuduvad";
+    return;
+  }
+
+  document.getElementById(elementId).innerText =
+    value.toFixed(1) + "%";
 }
 
 /* ----------------------------
@@ -46,12 +65,14 @@ async function loadProductivity() {
       }
     );
 
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
     const data = await response.json();
 
     const latest = latestValue(data.value);
-
-    document.getElementById("productivity").innerText =
-      latest.toFixed(1) + "%";
+    setKpiValue("productivity", latest);
 
   } catch (err) {
 
@@ -113,12 +134,14 @@ async function loadGDP() {
       }
     );
 
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
     const data = await response.json();
 
     const latest = latestValue(data.value);
-
-    document.getElementById("gdp").innerText =
-      latest.toFixed(1) + "%";
+    setKpiValue("gdp", latest);
 
   } catch (err) {
 
@@ -180,12 +203,14 @@ async function loadExports() {
       }
     );
 
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
     const data = await response.json();
 
     const latest = latestValue(data.value);
-
-    document.getElementById("exports").innerText =
-      latest.toFixed(1) + "%";
+    setKpiValue("exports", latest);
 
   } catch (err) {
 
