@@ -72,6 +72,64 @@ const latestYear =
       latest.toFixed(1) + "%";
 document.getElementById("productivity-period").innerText =
   "Seisuga: " + latestYear;
+    const chartYears = [];
+const chartValues = [];
+
+for (let i = 0; i < data.value.length; i++) {
+
+  if (data.value[i] !== null) {
+
+    chartYears.push(years[i]);
+    chartValues.push(data.value[i]);
+
+  }
+
+}
+
+Plotly.newPlot(
+  "productivity-chart",
+  [
+    {
+      x: chartYears,
+      y: chartValues,
+
+      mode: "lines+markers",
+
+      line: {
+        color: "#0b2d52",
+        width: 4
+      },
+
+      marker: {
+        size: 8
+      }
+    }
+  ],
+  {
+    margin: {
+      l: 50,
+      r: 20,
+      t: 20,
+      b: 50
+    },
+
+    paper_bgcolor: "white",
+    plot_bgcolor: "white",
+
+    xaxis: {
+      title: ""
+    },
+
+    yaxis: {
+      title: "%"
+    }
+  },
+
+  {
+    responsive: true
+  }
+);
+
   } catch (err) {
 
     document.getElementById("productivity").innerText =
