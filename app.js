@@ -49,10 +49,18 @@ async function loadProductivity() {
     const data = await response.json();
 
     const latest = latestValue(data.value);
+const years =
+  Object.keys(
+    data.dimension.Vaatlusperiood.category.index
+  );
+
+const latestYear =
+  years[years.length - 2]; // 2026 on null
 
     document.getElementById("productivity").innerText =
       latest.toFixed(1) + "%";
-
+document.getElementById("productivity-period").innerText =
+  "Seisuga: " + latestYear;
   } catch (err) {
 
     document.getElementById("productivity").innerText =
