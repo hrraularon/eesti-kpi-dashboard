@@ -228,6 +228,44 @@ document.getElementById("gdp").innerText =
 document.getElementById("gdp-period").innerText =
   "Seisuga: " + latestPeriod;
 
+const gdpLabels = [];
+const gdpValues = [];
+
+for (let i = 0; i < data.value.length; i++) {
+
+  if (data.value[i] !== null) {
+
+    const yearIndex = Math.floor(i / 4);
+    const quarterIndex = i % 4;
+
+    gdpLabels.push(
+      years[yearIndex] +
+      " " +
+      quarters[quarterIndex]
+    );
+
+    gdpValues.push(data.value[i]);
+
+  }
+
+}
+
+Plotly.newPlot(
+  "gdp-chart",
+  [{
+    x: gdpLabels.slice(-12),
+    y: gdpValues.slice(-12),
+    type: "bar",
+    marker: {
+      color: "#0b2d52"
+    }
+  }],
+  {
+    margin:{l:50,r:20,t:20,b:50},
+    yaxis:{title:"%"}
+  },
+  {responsive:true}
+);
 
   } catch (err) {
 
@@ -327,6 +365,47 @@ document.getElementById("exports").innerText =
 document.getElementById("exports-period").innerText =
   "Seisuga: " + latestPeriod;
 
+const exportLabels = [];
+const exportValues = [];
+
+for (let i = 0; i < data.value.length; i++) {
+
+  if (data.value[i] !== null) {
+
+    const yearIndex = Math.floor(i / 4);
+    const quarterIndex = i % 4;
+
+    exportLabels.push(
+      years[yearIndex] +
+      " " +
+      quarters[quarterIndex]
+    );
+
+    exportValues.push(data.value[i]);
+
+  }
+
+}
+
+Plotly.newPlot(
+  "exports-chart",
+  [{
+    x: exportLabels.slice(-12),
+    y: exportValues.slice(-12),
+
+    mode:"lines+markers",
+
+    line:{
+      color:"#0b2d52",
+      width:4
+    }
+  }],
+  {
+    margin:{l:50,r:20,t:20,b:50},
+    yaxis:{title:"%"}
+  },
+  {responsive:true}
+);
 
   } catch (err) {
 
@@ -480,6 +559,46 @@ async function loadPublicEmployment() {
 
     document.getElementById("public-period").innerText =
       "Seisuga: 2025";
+const publicYears = [
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025"
+];
+
+const publicShares = [];
+
+for (let i = 0; i < 5; i++) {
+
+  publicShares.push(
+    (
+      (state[i] + local[i]) /
+      total[i]
+    ) * 100
+  );
+
+}
+
+Plotly.newPlot(
+  "public-chart",
+  [{
+    x: publicYears,
+    y: publicShares,
+
+    mode:"lines+markers",
+
+    line:{
+      color:"#0b2d52",
+      width:4
+    }
+  }],
+  {
+    margin:{l:50,r:20,t:20,b:50},
+    yaxis:{title:"%"}
+  },
+  {responsive:true}
+);
 
   } catch (err) {
 
@@ -514,6 +633,34 @@ async function loadTaxBurden() {
 
     document.getElementById("tax-period").innerText =
       "Seisuga: 2025";
+const taxValues =
+  Object.values(data.value);
+
+const taxYears = [];
+
+for(let y = 1995; y <= 2025; y++){
+  taxYears.push(y.toString());
+}
+
+Plotly.newPlot(
+  "tax-chart",
+  [{
+    x: taxYears,
+    y: taxValues,
+
+    mode:"lines+markers",
+
+    line:{
+      color:"#0b2d52",
+      width:4
+    }
+  }],
+  {
+    margin:{l:50,r:20,t:20,b:50},
+    yaxis:{title:"% SKP-st"}
+  },
+  {responsive:true}
+);
 
   } catch (err) {
 
@@ -546,6 +693,35 @@ async function loadDebt() {
 
     document.getElementById("debt-period").innerText =
       "Seisuga: 2025";
+const debtYears = [
+  "2016","2017","2018","2019",
+  "2020","2021","2022","2023",
+  "2024","2025"
+];
+
+const debtSeries =
+  values.slice(10,20);
+
+Plotly.newPlot(
+  "debt-chart",
+  [{
+    x: debtYears,
+    y: debtSeries,
+
+    mode:"lines+markers",
+
+    line:{
+      color:"#0b2d52",
+      width:4
+    }
+  }],
+  {
+    margin:{l:50,r:20,t:20,b:50},
+    yaxis:{title:"% SKP-st"}
+  },
+  {responsive:true}
+);
+
 
   } catch (err) {
 
@@ -578,6 +754,34 @@ async function loadBudgetBalance() {
 
     document.getElementById("budget-period").innerText =
       "Seisuga: 2025";
+const budgetYears = [
+  "2016","2017","2018","2019",
+  "2020","2021","2022","2023",
+  "2024","2025"
+];
+
+const budgetSeries =
+  values.slice(0,10);
+
+Plotly.newPlot(
+  "budget-chart",
+  [{
+    x: budgetYears,
+    y: budgetSeries,
+
+    mode:"lines+markers",
+
+    line:{
+      color:"#0b2d52",
+      width:4
+    }
+  }],
+  {
+    margin:{l:50,r:20,t:20,b:50},
+    yaxis:{title:"% SKP-st"}
+  },
+  {responsive:true}
+);
 
   } catch (err) {
 
