@@ -1,3 +1,14 @@
+function toggleChart(id){
+
+  const el =
+    document.getElementById(
+      id + "-chart-container"
+    );
+
+  el.classList.toggle("open");
+
+}
+
 document.getElementById("updated").innerText =
   "Viimane uuendus: " +
   new Date().toLocaleDateString("et-EE");
