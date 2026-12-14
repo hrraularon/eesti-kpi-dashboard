@@ -255,7 +255,18 @@ async function loadPublicEmployment() {
     document.getElementById("public-share").innerText =
       share.toFixed(1) + "%";
 
-    document.getElementById("public-period").
+    document.getElementById("public-period").innerText =
+      "Seisuga: 2025";
+
+  } catch (err) {
+
+    document.getElementById("public-share").innerText =
+      "Viga";
+
+  }
+
+}
+
 
 /* ----------------------------
    Maksukoormus
