@@ -195,6 +195,72 @@ async function loadExports() {
   }
 
 }
+/* -----------------------------
+   AVALIKU SEKTORI HÕIVE
+--------------------------------*/
+
+async function loadPublicEmployment() {
+
+  try {
+
+    const response = await fetch(
+      "https://andmed.stat.ee/api/v1/et/stat/PA105",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          query: [
+            {
+              code: "Näitaja",
+              selection: {
+                filter: "item",
+                values: ["NR_EMPL"]
+              }
+            },
+            {
+              code: "Omaniku liik",
+              selection: {
+                filter: "item",
+                values: [
+                  "TOTAL",
+                  "PUB_STA",
+                  "PUB_LOC"
+                ]
+              }
+            }
+          ],
+          response: {
+            format: "json-stat2"
+          }
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    const v = data.value;
+
+    const total = v.slice(0, 5);
+    const state = v.slice(5, 10);
+    const local = v.slice(10, 15);
+
+    const latestIndex = 4; // 2025
+
+    const share =
+      ((state[latestIndex] + local[latestIndex]) /
+        total[latestIndex]) * 100;
+
+    document.getElementById("public-share").innerText =
+      share.toFixed(1) + "%";
+
+    document.getElementById("public-period").
+
+/* ----------------------------
+   Maksukoormus
+-----------------------------*/
+
 async function loadTaxBurden() {
 
   try {
@@ -223,6 +289,10 @@ async function loadTaxBurden() {
   }
 
 }
+/* ----------------------------
+   võlakoormus
+-----------------------------*/
+
 async function loadDebt() {
 
   try {
@@ -251,6 +321,10 @@ async function loadDebt() {
   }
 
 }
+/* ----------------------------
+   RE tasakaal
+-----------------------------*/
+
 async function loadBudgetBalance() {
 
   try {
