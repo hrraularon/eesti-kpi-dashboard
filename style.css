@@ -111,17 +111,20 @@ h1{
 
 .chart-container{
   display:none;
+  grid-column:1 / -1;
+
   background:white;
   border-radius:14px;
-  padding:20px;
-  margin-top:-5px;
+  padding:24px;
   margin-bottom:20px;
+
   box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
 .chart-container.open{
   display:block;
 }
+
 
 @media(max-width:768px){
 
