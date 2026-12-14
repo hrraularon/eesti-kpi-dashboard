@@ -123,10 +123,42 @@ async function loadGDP() {
 
     const data = await response.json();
 
-    const latest = latestValue(data.value);
+const years =
+  Object.keys(
+    data.dimension.Aasta.category.index
+  );
 
-    document.getElementById("gdp").innerText =
-      latest.toFixed(1) + "%";
+const quarters = ["I", "II", "III", "IV"];
+
+let latest = null;
+let latestPeriod = "";
+
+for (let i = data.value.length - 1; i >= 0; i--) {
+
+  if (data.value[i] !== null) {
+
+    latest = data.value[i];
+
+    const yearIndex = Math.floor(i / 4);
+    const quarterIndex = i % 4;
+
+    latestPeriod =
+      quarters[quarterIndex] +
+      " kv " +
+      years[yearIndex];
+
+    break;
+
+  }
+
+}
+
+document.getElementById("gdp").innerText =
+  latest.toFixed(1) + "%";
+
+document.getElementById("gdp-period").innerText =
+  "Seisuga: " + latestPeriod;
+
 
   } catch (err) {
 
@@ -190,10 +222,42 @@ async function loadExports() {
 
     const data = await response.json();
 
-    const latest = latestValue(data.value);
+const years =
+  Object.keys(
+    data.dimension.Aasta.category.index
+  );
 
-    document.getElementById("exports").innerText =
-      latest.toFixed(1) + "%";
+const quarters = ["I", "II", "III", "IV"];
+
+let latest = null;
+let latestPeriod = "";
+
+for (let i = data.value.length - 1; i >= 0; i--) {
+
+  if (data.value[i] !== null) {
+
+    latest = data.value[i];
+
+    const yearIndex = Math.floor(i / 4);
+    const quarterIndex = i % 4;
+
+    latestPeriod =
+      quarters[quarterIndex] +
+      " kv " +
+      years[yearIndex];
+
+    break;
+
+  }
+
+}
+
+document.getElementById("exports").innerText =
+  latest.toFixed(1) + "%";
+
+document.getElementById("exports-period").innerText =
+  "Seisuga: " + latestPeriod;
+
 
   } catch (err) {
 
