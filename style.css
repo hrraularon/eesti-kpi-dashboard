@@ -3,7 +3,6 @@
   --gold:#f0b323;
   --light:#f5f7fb;
   --text:#243447;
-  --border:#e5e7eb;
 }
 
 *{
@@ -45,7 +44,7 @@ h1{
 
 .updated{
   color:#666;
-  font-size:0.9rem;
+  font-size:.9rem;
 }
 
 .intro{
@@ -66,6 +65,7 @@ h1{
   padding:24px;
   box-shadow:0 2px 8px rgba(0,0,0,.08);
   transition:.2s ease;
+  cursor:pointer;
 }
 
 .card:hover{
@@ -92,8 +92,6 @@ h1{
   font-size:.9rem;
 }
 
-/* Periood ja allikas ühesugused */
-
 .period,
 .source{
   color:#9ca3af;
@@ -109,24 +107,30 @@ h1{
   margin-top:4px;
 }
 
-.source a{
-  color:inherit;
-  text-decoration:none;
+/* Avanevad graafikud */
+
+.chart-container{
+  display:none;
+  background:white;
+  border-radius:14px;
+  padding:20px;
+  margin-top:-5px;
+  margin-bottom:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
-.source a:hover{
-  text-decoration:underline;
-  color:#6b7280;
+.chart-container.open{
+  display:block;
 }
 
 @media(max-width:768px){
 
-  .value{
-    font-size:2rem;
-  }
-
   h1{
     font-size:1.6rem;
+  }
+
+  .value{
+    font-size:2rem;
   }
 
 }
