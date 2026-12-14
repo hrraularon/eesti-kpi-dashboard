@@ -4,12 +4,12 @@ async function testTax() {
     "SEE_URL"
   );
 
-  const data = await response.json();
+const data = await response.json();
 
-  document.body.innerHTML =
-    "<pre>" +
-    JSON.stringify(data.value, null, 2) +
-    "</pre>";
+document.body.innerHTML =
+  "<pre>" +
+  JSON.stringify(data.value, null, 2) +
+  "</pre>";
 
 }
 
