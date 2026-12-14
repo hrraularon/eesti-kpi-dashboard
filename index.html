@@ -6,8 +6,6 @@
   <title>Majanduse töörühma tulemusindikaatorid</title>
 
   <link rel="stylesheet" href="style.css">
-
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
 
@@ -35,53 +33,60 @@
 
   <section class="cards">
 
-    <div class="card" onclick="scrollToChart('chart-productivity')">
-      <div class="kpi-title">Tööjõutootlikkus EL keskmisest</div>
+    <!-- TÖÖJÕUTOOTLIKKUS -->
+
+    <div class="card">
+      <div class="kpi-title">
+        Tööjõutootlikkus EL keskmisest
+      </div>
+
       <div id="productivity" class="value">...</div>
-      <div class="target">Eesmärk: 110%</div>
-      <div id="productivity-period" class="period">Andmed laaditakse...</div>
+
+      <div class="target">
+        Eesmärk: 110%
+      </div>
+
+      <div id="productivity-period" class="period">
+        Andmed laaditakse...
+      </div>
     </div>
 
-    <div class="card" onclick="scrollToChart('chart-gdp')">
-      <div class="kpi-title">Majanduskasv</div>
+    <!-- SKP -->
+
+    <div class="card">
+      <div class="kpi-title">
+        Majanduskasv
+      </div>
+
       <div id="gdp" class="value">...</div>
-      <div class="target">Eesmärk: &gt; 5%</div>
-      <div id="gdp-period" class="period">Andmed laaditakse...</div>
+
+      <div class="target">
+        Eesmärk: &gt; 5%
+      </div>
+
+      <div id="gdp-period" class="period">
+        Andmed laaditakse...
+      </div>
     </div>
 
-    <div class="card" onclick="scrollToChart('chart-exports')">
-      <div class="kpi-title">Eksport / SKP</div>
+    <!-- EKSPORT -->
+
+    <div class="card">
+      <div class="kpi-title">
+        Eksport / SKP
+      </div>
+
       <div id="exports" class="value">...</div>
-      <div class="target">Eesmärk: &gt; 80%</div>
-      <div id="exports-period" class="period">Andmed laaditakse...</div>
+
+      <div class="target">
+        Eesmärk: &gt; 80%
+      </div>
+
+      <div id="exports-period" class="period">
+        Andmed laaditakse...
+      </div>
     </div>
 
-    <div class="card" onclick="scrollToChart('chart-public')">
-      <div class="kpi-title">Avaliku sektori osakaal hõives</div>
-      <div id="public-share" class="value">...</div>
-      <div class="target">Eesmärk: &lt; 20%</div>
-      <div id="public-period" class="period">Andmed laaditakse...</div>
-    </div>
+    <!-- AVALIK HÕIVE -->
 
-  </section>
-
-  <section class="charts">
-
-    <h2>Trend viimase 3 aasta jooksul</h2>
-
-    <div id="chart-productivity" class="chart"></div>
-
-    <div id="chart-gdp" class="chart"></div>
-
-    <div id="chart-exports" class="chart"></div>
-
-    <div id="chart-public" class="chart"></div>
-
-  </section>
-
-</main>
-
-<script src="app.js"></script>
-
-</body>
-</html>
+    
