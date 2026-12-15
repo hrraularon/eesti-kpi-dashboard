@@ -125,6 +125,45 @@ h1{
   display:block;
 }
 
+.future-indicators{
+  margin-top:60px;
+  padding:30px;
+  background:white;
+  border-radius:14px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.future-indicators h2{
+  color:var(--blue);
+  margin-top:0;
+}
+
+.future-category{
+  margin-top:24px;
+}
+
+.future-category h3{
+  margin-bottom:8px;
+  color:var(--blue);
+}
+
+.future-category ul{
+  margin:0;
+  padding-left:20px;
+}
+
+.future-category li{
+  margin-bottom:6px;
+}
+
+.future-category a{
+  color:#0b2d52;
+  text-decoration:none;
+}
+
+.future-category a:hover{
+  text-decoration:underline;
+}
 
 @media(max-width:768px){
 
