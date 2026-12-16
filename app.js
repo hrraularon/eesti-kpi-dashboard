@@ -600,7 +600,7 @@ async function loadConfidence() {
 
     const labels =
       Object.keys(
-        data.dimension.TIME_PERIOD.category.index
+        data.dimension.time.category.index
       );
 
     Plotly.newPlot(
