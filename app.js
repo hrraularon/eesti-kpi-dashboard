@@ -666,7 +666,7 @@ const flatValues =
 
 const indicators = [
   {
-    name: "Tarbijad",
+    name: "Ehitus",
     color: "#8B5CF6"
   },
   {
@@ -678,7 +678,7 @@ const indicators = [
     color: "#F59E0B"
   },
   {
-    name: "Ehitus",
+    name: "Tarbijad",
     color: "#EF4444"
   },
   {
