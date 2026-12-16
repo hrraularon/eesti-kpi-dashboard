@@ -657,7 +657,7 @@ Plotly.newPlot(
   {
     responsive:true
   }
-);
+)
 
 
 
