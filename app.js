@@ -423,7 +423,7 @@ async function loadElectricityPrice() {
 
   try {
 
-    const countries = [
+    const countryCodes = [
       "EE",
       "LV",
       "LT",
@@ -433,7 +433,7 @@ async function loadElectricityPrice() {
 
     const prices = {};
 
-    for (const country of countries) {
+    for (const country of countryCodes) {
 
       const response = await fetch(
         `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?geo=${country}&nrg_cons=MWH500-1999&tax=I_TAX&currency=EUR&unit=KWH`
