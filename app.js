@@ -659,7 +659,103 @@ Plotly.newPlot(
   }
 )
 
+const sectorResponse = await fetch(
+  "https://ec.europa.eu/eurostat/api/dissemination/sdmx/3.0/data/dataflow/ESTAT/teibs020/1.0/*.*.*.*?c[freq]=M&c[s_adj]=SA&c[indic]=BS-CCI-BAL,BS-ICI-BAL,BS-RCI-BAL,BS-CSMCI-BAL,BS-SCI-BAL&c[geo]=EE&compress=false&format=json&lang=en"
+);
 
+const sectorData = await sectorResponse.json();
+
+const periods =
+  Object.keys(
+    sectorData.dimension.TIME_PERIOD.category.index
+  );
+
+const indicators = [
+  {
+    code: "BS-ICI-BAL",
+    name: "Tööstus",
+    color: "#0b2d52"
+  },
+  {
+    code: "BS-SCI-BAL",
+    name: "Teenused",
+    color: "#10B981"
+  },
+  {
+    code: "BS-RCI-BAL",
+    name: "Jaekaubandus",
+    color: "#F59E0B"
+  },
+  {
+    code: "BS-CSMCI-BAL",
+    name: "Ehitus",
+    color: "#EF4444"
+  },
+  {
+    code: "BS-CCI-BAL",
+    name: "Tarbijad",
+    color: "#8B5CF6"
+  }
+];
+
+const traces = [];
+
+const values =
+  Object.values(sectorData.value);
+
+const monthsPerSeries =
+  periods.length;
+
+indicators.forEach((indicator, index) => {
+
+  const start =
+    index * monthsPerSeries;
+
+  const end =
+    start + monthsPerSeries;
+
+  traces.push({
+
+    x: periods.slice(-24),
+
+    y: values.slice(start, end).slice(-24),
+
+    name: indicator.name,
+
+    mode: "lines+markers",
+
+    line: {
+      color: indicator.color,
+      width: 3
+    }
+
+  });
+
+});
+
+Plotly.newPlot(
+  "confidence-sectors-chart",
+  traces,
+  {
+    margin:{
+      l:60,
+      r:20,
+      t:20,
+      b:50
+    },
+
+    yaxis:{
+      title:"Saldo"
+    },
+
+    legend:{
+      orientation:"h"
+    }
+  },
+  {
+    responsive:true
+  }
+)
 
 /* -----------------------------
    AVALIKU SEKTORI HÕIVE
