@@ -487,7 +487,82 @@ async function loadElectricityPrice() {
 
     document.getElementById("electricity-period").innerText =
       "Seisuga: " + period;
+const countries = {
+  EE: { name: "Eesti", color: "#0b2d52" },
+  LV: { name: "Läti", color: "#8B5CF6" },
+  LT: { name: "Leedu", color: "#10B981" },
+  FI: { name: "Soome", color: "#F59E0B" },
+  SE: { name: "Rootsi", color: "#EF4444" }
+};
 
+const traces = [];
+
+for (const country of Object.keys(countries)) {
+
+  const response = await fetch(
+    `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?geo=${country}&nrg_cons=MWH500-1999&tax=I_TAX&currency=EUR&unit=KWH`
+  );
+
+  const data = await response.json();
+
+  const timeMap =
+    data.dimension.time.category.index;
+
+  const labels = Object.keys(timeMap);
+
+  const values = [];
+
+  for (let i = 0; i < labels.length; i++) {
+
+    values.push(
+      data.value[i] !== undefined
+        ? data.value[i]
+        : null
+    );
+
+  }
+
+  traces.push({
+    x: labels.slice(-10),
+    y: values.slice(-10),
+
+    name: countries[country].name,
+
+    mode: "lines+markers",
+
+    line: {
+      color: countries[country].color,
+      width: 3
+    }
+  });
+
+}
+
+Plotly.newPlot(
+  "electricity-chart",
+  traces,
+  {
+    margin:{
+      l:60,
+      r:20,
+      t:20,
+      b:50
+    },
+
+    yaxis:{
+      title:"€/kWh"
+    },
+
+    legend:{
+      orientation:"h"
+    }
+  },
+  {
+    responsive:true
+  }
+);
+
+    
   } catch (err) {
 
     document.getElementById("electricity").innerText =
