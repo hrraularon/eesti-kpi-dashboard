@@ -651,14 +651,14 @@ async function loadConfidence() {
       }
     );
 
-  } catch (err) {
+ } catch (err) {
 
-    console.error(err);
+  console.error(err);
 
-    document.getElementById("confidence").innerText =
-      "Viga";
+  document.getElementById("confidence").innerText =
+    err.message;
 
-  }
+}
 
 }
 
