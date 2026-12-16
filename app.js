@@ -572,6 +572,95 @@ Plotly.newPlot(
 
 }
 
+/* -------------------
+Kindlustunne
+-----------------*/
+
+async function loadConfidence() {
+
+  try {
+
+    const response = await fetch(
+      "https://ec.europa.eu/eurostat/api/dissemination/sdmx/3.0/data/dataflow/ESTAT/teibs010/1.0/*.*.*.*?c[freq]=M&c[indic]=BS-ESI-I&c[s_adj]=SA&c[geo]=EE&compress=false&format=json&lang=en"
+    );
+
+    const data = await response.json();
+
+    const values =
+      Object.values(data.value);
+
+    const latest =
+      values[values.length - 1];
+
+    document.getElementById("confidence").innerText =
+      latest.toFixed(1);
+
+    document.getElementById("confidence-period").innerText =
+      "Seisuga: viimane kuu";
+
+  } catch (err) {
+
+    document.getElementById("confidence").innerText =
+      "Viga";
+
+  }
+
+}
+const labels =
+  Object.keys(
+    data.dimension.TIME_PERIOD.category.index
+  );
+
+Plotly.newPlot(
+  "confidence-chart",
+  [{
+    x: labels.slice(-24),
+    y: values.slice(-24),
+
+    mode: "lines+markers",
+
+    line: {
+      color: "#0b2d52",
+      width: 4
+    }
+  }],
+  {
+    margin:{
+      l:50,
+      r:20,
+      t:20,
+      b:50
+    },
+
+    shapes:[
+      {
+        type:"line",
+
+        xref:"paper",
+        x0:0,
+        x1:1,
+
+        y0:100,
+        y1:100,
+
+        line:{
+          color:"#ef4444",
+          dash:"dash"
+        }
+      }
+    ],
+
+    yaxis:{
+      title:"ESI"
+    }
+  },
+  {
+    responsive:true
+  }
+);
+
+
+
 /* -----------------------------
    AVALIKU SEKTORI HÕIVE
 --------------------------------*/
@@ -880,3 +969,4 @@ loadPublicEmployment();
 loadTaxBurden();
 loadDebt();
 loadBudgetBalance();
+loadConfidence();
