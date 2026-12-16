@@ -662,29 +662,7 @@ async function loadConfidence() {
 
 }
 
-Plotly.newPlot(
-  "confidence-sectors-chart",
-  traces,
-  {
-    margin:{
-      l:60,
-      r:20,
-      t:20,
-      b:50
-    },
 
-    yaxis:{
-      title:"Saldo"
-    },
-
-    legend:{
-      orientation:"h"
-    }
-  },
-  {
-    responsive:true
-  }
-)
 
 /* -----------------------------
    AVALIKU SEKTORI HÕIVE
