@@ -1105,3 +1105,5 @@ loadTaxBurden();
 loadDebt();
 loadBudgetBalance();
 loadConfidence();
+loadNasdaq();
+
