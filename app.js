@@ -1091,6 +1091,67 @@ async function loadNasdaq() {
 
 }
 
+/* -----------------------------
+   RIIGI KREDIIDIREITING
+--------------------------------*/
+
+async function loadCreditRating() {
+
+  try {
+
+    const response = await fetch(
+      "credit-rating.json",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Krediidireitingu andmed puuduvad"
+      );
+    }
+
+    const data = await response.json();
+
+    if (!data.rating || !data.period) {
+      throw new Error(
+        "Krediidireitingu andmed on vigased"
+      );
+    }
+
+    document.getElementById(
+      "credit-rating"
+    ).innerText = data.rating;
+
+    document.getElementById(
+      "credit-outlook"
+    ).innerText =
+      "Väljavaade: " +
+      (data.outlook || "Täpsustamata");
+
+    const date = new Date(
+      data.period + "T12:00:00"
+    );
+
+    document.getElementById(
+      "credit-period"
+    ).innerText =
+      "Seisuga: " +
+      date.toLocaleDateString("et-EE");
+
+  } catch (err) {
+
+    console.error(
+      "Krediidireitingu viga:",
+      err
+    );
+
+    document.getElementById(
+      "credit-rating"
+    ).innerText = "Viga";
+
+  }
+
+}
 
 /* ----------------------------
    KÄIVITA
@@ -1106,4 +1167,5 @@ loadDebt();
 loadBudgetBalance();
 loadConfidence();
 loadNasdaq();
+loadCreditRating();
 
