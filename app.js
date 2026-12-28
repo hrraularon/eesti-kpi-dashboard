@@ -1051,6 +1051,45 @@ Plotly.newPlot(
   }
 
 }
+/* -----------------------------
+   NASDAQ TALLINN
+--------------------------------*/
+
+async function loadNasdaq() {
+
+  try {
+
+    const response = await fetch(
+      "nasdaq.json"
+    );
+
+    if (!response.ok) {
+      throw new Error("Nasdaq andmed puuduvad");
+    }
+
+    const data = await response.json();
+
+    const value = data.value / 1_000_000_000;
+
+    document.getElementById("nasdaq").innerText =
+      value.toFixed(2).replace(".", ",") + " mld €";
+
+    const date = new Date(data.period + "T12:00:00");
+
+    document.getElementById("nasdaq-period").innerText =
+      "Seisuga: " +
+      date.toLocaleDateString("et-EE");
+
+  } catch (err) {
+
+    console.error("Nasdaq KPI viga:", err);
+
+    document.getElementById("nasdaq").innerText =
+      "Viga";
+
+  }
+
+}
 
 
 /* ----------------------------
