@@ -1,10 +1,10 @@
 {
-  "period": "2026-12-23",
-  "value": 5097244396.01,
-  "value_bn": 5.0972,
-  "regulated": 5012822562.34,
-  "first_north": 84421833.67,
+  "period": "2026-12-28",
+  "value": 5104211502.85,
+  "value_bn": 5.1042,
+  "regulated": 5020400787.74,
+  "first_north": 83810715.11,
   "companies": 29,
   "source": "Nasdaq Baltic",
-  "updated": "2026-12-28T11:27:31.406138+00:00"
+  "updated": "2026-12-29T01:27:27.961660+00:00"
 }
